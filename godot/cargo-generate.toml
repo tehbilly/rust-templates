@@ -1,0 +1,10 @@
+[template]
+cargo_generate_version = ">=0.23.0"
+
+[placeholders]
+rust_type_name = { type = "string", prompt = "Base extension type (e.g. 'MyExtension')", default = "MyExtension" }
+
+[hooks]
+pre = [
+    "ask-for-version.rhai",
+]

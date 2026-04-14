@@ -1,0 +1,22 @@
+[package]
+name = "{{project-name}}-cli"
+version.workspace = true
+{% if description != "" -%}
+description.workspace = true
+{% endif -%}
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# Core library
+{{project-name}} = { path = "../{{project-name}}" }
+# tracing/logging
+tracing.workspace = true
+tracing-subscriber = "0.3"
+eyre = "0.6"
+
+# CLI helpers
+clap = { version = "4", features = [
+    "color",
+    "derive",
+] }

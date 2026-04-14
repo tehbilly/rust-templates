@@ -1,0 +1,22 @@
+[package]
+name = "{{project-name}}"
+{% if description != "" -%}
+description = "{{description}}"
+{% endif -%}
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# tracing/logging
+tracing = "0.1"
+{% if crate_type == "bin" -%}
+tracing-subscriber = "0.3"
+eyre = "0.6"
+
+# command line argument parsing
+clap = { version = "4", features = ["color","derive"] }
+{% if include_tokio -%}
+# async runtime
+tokio = { version = "1", features = ["full"] }
+{% endif -%}
+{% endif -%}

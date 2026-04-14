@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = [
+    "{{project-name}}",
+    "{{project-name}}-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+{% if description != "" -%}
+description = "{{description}}"
+{% endif -%}
+edition = "2024"
+rust-version = "1.85"
+
+[workspace.dependencies]
+# tracing/logging
+tracing = "0.1"

@@ -1,0 +1,7 @@
+/.idea/
+# Ignore directories used for development
+# I tend to test this by just generating a copy of a template in a directory next to the template
+/*-generated/
+# Ignore all build directories
+**/debug/
+**/target/

@@ -1,0 +1,6 @@
+# Godot
+/godot/.godot/
+
+# Rust
+/rust/debug/
+/rust/target/

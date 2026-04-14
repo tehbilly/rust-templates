@@ -1,0 +1,6 @@
+debug/
+target/
+{% if crate_type == "lib" -%}
+# We want to ignore Cargo.lock for libraries, but not binaries, to allow downstream projects to manage dependencies
+/Cargo.lock
+{% endif %}

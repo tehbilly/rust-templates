@@ -1,0 +1,14 @@
+[template]
+cargo_generate_version = ">=0.23.0"
+
+[placeholders]
+description = { type = "string", prompt = "Project description", default = "" }
+
+[conditional.'crate_type == "bin"']
+ignore = ["src/lib.rs"]
+placeholders = {
+    include_tokio = { type = "bool", prompt = "Include Tokio async runtime?", default = false },
+}
+
+[conditional.'crate_type == "lib"']
+ignore = ["src/main.rs"]
