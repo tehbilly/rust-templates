@@ -41,7 +41,7 @@ fn main() -> eyre::Result<()> {
 
     // How to reference things from workspace lib
     let my_type = MyType::new();
-    info!("Created MyType {{ value: {:?} }}", my_type.value());
+    info!("Created MyType: value={:?}", my_type.value());
 
     match &app.command {
         Some(Commands::Hello { target }) => {
