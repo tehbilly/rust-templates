@@ -12,7 +12,7 @@ rust-version.workspace = true
 {{project-name}} = { path = "../{{project-name}}" }
 # tracing/logging
 tracing.workspace = true
-tracing-subscriber = "0.3"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 eyre = "0.6"
 
 # CLI helpers

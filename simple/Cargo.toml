@@ -10,7 +10,7 @@ edition = "2024"
 # tracing/logging
 tracing = "0.1"
 {% if crate_type == "bin" -%}
-tracing-subscriber = "0.3"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 eyre = "0.6"
 
 # command line argument parsing
