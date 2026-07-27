@@ -1,6 +1,6 @@
 use clap::{CommandFactory, Parser, Subcommand};
-use tracing::metadata::LevelFilter;
-use tracing::{debug, info, trace};
+use tracing::{debug, info, metadata::LevelFilter, trace};
+use tracing_subscriber::{EnvFilter, layer::SubscriberExt, util::SubscriberInitExt};
 
 // Import from sibling crate
 use {{crate_name}}::MyType;
@@ -30,13 +30,23 @@ fn main() -> eyre::Result<()> {
     let app = App::parse();
 
     // Set up tracing subscriber based on requested verbosity
-    tracing_subscriber::fmt::fmt()
-        .with_level(true)
-        .with_max_level(match app.verbose {
-            2 => LevelFilter::TRACE,
-            1 => LevelFilter::DEBUG,
-            _ => LevelFilter::INFO,
-        })
+    tracing_subscriber::registry()
+        .with(
+            tracing_subscriber::fmt::layer()
+                .with_ansi(true)
+                .with_level(true)
+                .with_file(true)
+                .with_line_number(true)
+                .with_target(true),
+        )
+        .with(EnvFilter::new(std::env::var("RUST_LOG").unwrap_or_else(|_| {
+            let verbosity = match app.verbose {
+                2 => "trace",
+                1 => "debug",
+                _ => "info",
+            };
+            format!("warn,{{ crate_name }}={verbosity}")
+        })))
         .init();
 
     // How to reference things from workspace lib
