@@ -41,7 +41,7 @@ fn main() -> eyre::Result<()> {
         )
         .with(EnvFilter::new(std::env::var("RUST_LOG").unwrap_or_else(|_| {
             let verbosity = match app.verbose {
-                2 => "trace",
+                2.. => "trace",
                 1 => "debug",
                 _ => "info",
             };
